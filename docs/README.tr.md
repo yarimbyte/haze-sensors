@@ -2,19 +2,39 @@
 
 [English](../README.md)
 
-YarımByte ile Windows x64 üzerinde işlemci, ekran kartı, bellek, fan ve disk ölçümlerini terminalde canlı izleyebilirsiniz. [GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases) sayfasından **HazeSensors.exe** dosyasını indirip açın. Uygulama çevrimdışı çalışır. Hesap veya ayrı .NET kurulumu gerekmez.
+YarımByte ile işlemci, ekran kartı, bellek, fan ve disk ölçümlerini terminalde canlı izleyebilirsiniz. Windows x64 bilgisayarlarda ve Apple işlemcili Mac'lerde çalışır. Hesap ya da internet bağlantısı gerekmez.
 
-**Tab** ile ayrıntılara geçin, **PgUp / PgDn** ile sayfaları değiştirin, **Q** ile çıkın. Tek ölçüm almak için `HazeSensors.exe --once` çalıştırın.
+**Tab** ile ayrıntılara geçin, **PgUp / PgDn** ile sayfaları değiştirin, **Q** ile çıkın. Tek ölçüm almak için `--once` ekleyin.
 
-Ölçümler donanıma, izinlere ve sürücülere bağlıdır. Bazı sensörler ayrıca [PawnIO](https://pawnio.eu/) gerektirir. Sürücü pakete dahil değildir. Okunamayan değerler çizgiyle gösterilir. Uygulama fan ayarlarını değiştirmez.
+Okunamayan değerler çizgiyle gösterilir. Uygulama fan ayarlarını değiştirmez.
 
-## Windows üzerinde derleme
+## Windows
 
-.NET 9 SDK ile aşağıdaki komutları çalıştırın.
+[GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases) sayfasından **HazeSensors.exe** dosyasını indirip açın. Ayrı .NET kurulumu gerekmez. Ölçümler donanıma, izinlere ve sürücülere bağlıdır. Bazı sensörler ayrıca [PawnIO](https://pawnio.eu/) gerektirir. Sürücü pakete dahil değildir.
+
+Kendiniz derlemek için .NET 9 SDK ile:
 
 ```powershell
 dotnet test tests/Haze.Sensors.Tests.csproj -c Release
 dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=Windows -o out/release
 ```
 
-Kütüphane [src/Haze.Sensors](../src/Haze.Sensors) klasöründedir. Lisans koşulları için [LICENSE](../LICENSE) dosyasına ve sürümdeki üçüncü taraf bildirimlerine bakın.
+## Mac
+
+Şimdilik kendiniz derlersiniz. .NET 9 SDK kuruluyken terminalde çalıştırın:
+
+```sh
+git clone https://github.com/yarimbyte/haze-sensors.git
+cd haze-sensors
+dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=Mac -o out/release
+./out/release/HazeSensors
+```
+
+Yönetici şifresi istemez. M4 MacBook Pro'da denendi, Intel Mac'ler desteklenmez.
+
+- Apple sıcaklık okumak için belgelenmiş bir yol sunmuyor. Uygulama belgesiz sistem çağrıları kullanır, bir macOS güncellemesinden sonra sıcaklıklar çizgiye dönebilir.
+- "SoC Max" çipteki en sıcak sensördür. macOS hangi sensörün hangi çekirdeğe ait olduğunu söylemez.
+
+## Kütüphane
+
+Kütüphane [src/Haze.Sensors](../src/Haze.Sensors) klasöründedir: `WindowsSensors` ve `MacSensors` aynı `Snapshot` biçiminde veri verir. Lisans koşulları için [LICENSE](../LICENSE) dosyasına ve sürümdeki üçüncü taraf bildirimlerine bakın.

@@ -1,0 +1,28 @@
+name: test
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 9.0.x
+      - run: dotnet test tests/Haze.Sensors.Tests.csproj -c Release
+      - name: Publish the app as a user gets it
+        run: dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=${{ runner.os == 'Windows' && 'Windows' || 'Mac' }} -o out/release
+      - name: Take one measurement
+        run: ./out/release/HazeSensors --once
