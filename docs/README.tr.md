@@ -10,7 +10,7 @@ Okunamayan değerler çizgiyle gösterilir. Uygulama fan ayarlarını değiştir
 
 ## Windows
 
-[GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases) sayfasından **HazeSensors.exe** dosyasını indirip açın. Ayrı .NET kurulumu gerekmez. Ölçümler donanıma, izinlere ve sürücülere bağlıdır. Bazı sensörler ayrıca [PawnIO](https://pawnio.eu/) gerektirir. Sürücü pakete dahil değildir.
+[GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases) sayfasından **HazeSensors.exe** dosyasını indirip açın. Ayrı .NET kurulumu gerekmez. Ölçümler donanıma, izinlere ve sürücülere bağlıdır. Bazı sensörler ayrıca [PawnIO](https://pawnio.eu/) gerektirir. Sürücü pakete dahil değildir. Dosya imzasız olduğu için Windows ilk açılışta onay isteyebilir.
 
 Kendiniz derlemek için .NET 9 SDK ile:
 
@@ -21,7 +21,17 @@ dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=Windows
 
 ## Mac
 
-Şimdilik kendiniz derlersiniz. .NET 9 SDK kuruluyken terminalde çalıştırın:
+Terminalde çalıştırın. Uygulamayı `haze-sensors` klasörüne indirir ve açar:
+
+```sh
+curl -fL https://github.com/yarimbyte/haze-sensors/releases/latest/download/HazeSensors-mac.tar.gz | tar xz && ./haze-sensors/HazeSensors
+```
+
+Sonraki açılışlar için `./haze-sensors/HazeSensors` yeterlidir. Ayrı .NET kurulumu gerekmez.
+
+Uygulamada Apple imzası yoktur. Tarayıcıdan indirirseniz macOS ilk açılışı engeller. Sistem Ayarları, Gizlilik ve Güvenlik bölümünde bir kez "Yine de Aç" deyin.
+
+Kendiniz derlemek için .NET 9 SDK ile:
 
 ```sh
 git clone https://github.com/yarimbyte/haze-sensors.git

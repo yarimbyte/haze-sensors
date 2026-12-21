@@ -22,7 +22,6 @@ jobs:
         with:
           dotnet-version: 9.0.x
       - run: dotnet test tests/Haze.Sensors.Tests.csproj -c Release
-      - name: Publish the app as a user gets it
-        run: dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=${{ runner.os == 'Windows' && 'Windows' || 'Mac' }} -o out/release
-      - name: Take one measurement
-        run: ./out/release/HazeSensors --once
+      - name: Build the download and take one measurement
+        run: sh .github/scripts/package.sh
+        shell: bash
