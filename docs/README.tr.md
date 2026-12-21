@@ -1,39 +1,20 @@
-# 🌡️ haze-sensors
+# Haze Sensors
 
-[🇬🇧 English](../README.md)
+[English](../README.md)
 
-Windows bilgisayarın sıcaklık, yük, bellek ve disk değerlerini okur.
+YarımByte ile Windows x64 üzerinde işlemci, ekran kartı, bellek, fan ve disk ölçümlerini terminalde canlı izleyebilirsiniz. [GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases) sayfasından **HazeSensors.exe** dosyasını indirip açın. Uygulama çevrimdışı çalışır. Hesap veya ayrı .NET kurulumu gerekmez.
 
-> 🚧 **Yapım aşamasında: burada henüz kod yok.** İlk hâli kendi sistemimizde çalışıyor, sizin de kurabileceğiniz bir
-> araca dönüştürüyoruz.
+**Tab** ile ayrıntılara geçin, **PgUp / PgDn** ile sayfaları değiştirin, **Q** ile çıkın. Tek ölçüm almak için `HazeSensors.exe --once` çalıştırın.
 
-## Kimin işine yarar?
+Ölçümler donanıma, izinlere ve sürücülere bağlıdır. Bazı sensörler ayrıca [PawnIO](https://pawnio.eu/) gerektirir. Sürücü pakete dahil değildir. Okunamayan değerler çizgiyle gösterilir. Uygulama fan ayarlarını değiştirmez.
 
-- Widget, gösterge paneli ya da yayın ekranı yazıyorsanız
-- Bilgisayar fazla ısınmadan uyarı almak istiyorsanız
-- Birkaç makineden ölçüm topluyorsanız
+## Windows üzerinde derleme
 
-## Nasıl görünecek
+.NET 9 SDK ile aşağıdaki komutları çalıştırın.
 
-```text
-CPU sıcaklığı   62 °C    10:41:07
-GPU yükü        % 38     10:41:07
-Pompa hızı      sensör yok
+```powershell
+dotnet test tests/Haze.Sensors.Tests.csproj -c Release
+dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=Windows -o out/release
 ```
 
-## Nasıl davranacak
-
-- Her değeri kaynağı, birimi ve zamanıyla verir.
-- Sensör yoksa uydurma bir sıfır göstermez, olmadığını söyler.
-- Yalnızca okur: fanlara ve ayarlara dokunmaz.
-
-Kullanılan teknoloji: .NET
-
-Kod ve kurulum rehberi birlikte gelecek. Şu durumu da kapsasın dediğiniz bir şey varsa issue açın, Türkçe
-olur.
-
-## Lisans
-
-[Apache License 2.0](../LICENSE)
-
-Diğer projeler ve videolar: [yarimbyte](https://github.com/yarimbyte) · [YouTube](https://www.youtube.com/@yarimbyte) · [Instagram](https://www.instagram.com/yarimbyte)
+Kütüphane [src/Haze.Sensors](../src/Haze.Sensors) klasöründedir. Lisans koşulları için [LICENSE](../LICENSE) dosyasına ve sürümdeki üçüncü taraf bildirimlerine bakın.
