@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <AssemblyName>HazeSensors</AssemblyName>
+    <ApplicationIcon>HazeSensors.ico</ApplicationIcon>
+    <Product>Haze Sensors</Product>
+    <Company>YarımByte</Company>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Haze.Sensors/Haze.Sensors.csproj" />
+  </ItemGroup>
+</Project>

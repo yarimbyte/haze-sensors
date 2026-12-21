@@ -1,0 +1,8 @@
+bin/
+obj/
+out/
+.dotnet/
+.templateengine/
+.nuget/
+AppData/
+TestResults/

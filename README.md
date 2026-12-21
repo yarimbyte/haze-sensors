@@ -1,39 +1,20 @@
-# 🌡️ haze-sensors
+# Haze Sensors
 
-[🇹🇷 Türkçe](docs/README.tr.md)
+[Türkçe](docs/README.tr.md)
 
-Reads temperature, load, memory and disk values of a Windows PC.
+A read-only Windows x64 terminal dashboard by YarımByte. Open **HazeSensors.exe** from [GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases) to see live CPU, GPU, memory, fan and storage readings. No account, internet connection or separate .NET installation is needed at runtime.
 
-> 🚧 **In progress: there is no code here yet.** A first version already runs in our own setup; we are turning it into
-> something you can install.
+Use **Tab** for details, **PgUp / PgDn** for pages and **Q** to exit. Run `HazeSensors.exe --once` to print a single snapshot. Interface language is Turkish.
 
-## Is it for you?
+Available readings depend on hardware, permissions and drivers. Some channels require [PawnIO](https://pawnio.eu/), which is not included. A dash indicates a missing measurement. The app does not change fan settings.
 
-- You are writing a widget, a dashboard or a stream overlay
-- You want a warning before the computer gets too hot
-- You collect measurements from several machines
+## Build on Windows
 
-## What it will look like
+With the .NET 9 SDK, run:
 
-```text
-CPU temperature   62 °C    10:41:07
-GPU load          38 %     10:41:07
-Pump speed        no sensor
+```powershell
+dotnet test tests/Haze.Sensors.Tests.csproj -c Release
+dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=Windows -o out/release
 ```
 
-## How it will behave
-
-- Gives each value with its source, unit and time.
-- Says that a sensor is missing instead of showing a made-up zero.
-- Only reads: it does not touch fans or settings.
-
-Built with: .NET
-
-The code and an installation guide will arrive together. Have a case it should cover? Open an issue, in
-English or Turkish.
-
-## License
-
-[Apache License 2.0](LICENSE)
-
-More projects and videos: [yarimbyte](https://github.com/yarimbyte) · [YouTube](https://www.youtube.com/@yarimbyte) · [Instagram](https://www.instagram.com/yarimbyte)
+The reusable library is in [src/Haze.Sensors](src/Haze.Sensors). See [LICENSE](LICENSE) and the release notices for third-party licenses.
