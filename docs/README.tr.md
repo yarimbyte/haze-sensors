@@ -8,6 +8,10 @@ YarımByte ile işlemci, ekran kartı, bellek, fan ve disk ölçümlerini termin
 
 Okunamayan değerler çizgiyle gösterilir. Uygulama fan ayarlarını değiştirmez.
 
+Windows bilgisayarda ekran:
+
+![İşlemci, iki ekran kartı ve belleğin ölçümlerini gösteren terminal ekranı](images/dashboard.png)
+
 ## Windows
 
 [GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases) sayfasından **HazeSensors.exe** dosyasını indirip açın. Ayrı .NET kurulumu gerekmez. Ölçümler donanıma, izinlere ve sürücülere bağlıdır. Bazı sensörler ayrıca [PawnIO](https://pawnio.eu/) gerektirir. Sürücü pakete dahil değildir. Dosya imzasız olduğu için Windows ilk açılışta onay isteyebilir.

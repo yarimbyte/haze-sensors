@@ -8,6 +8,10 @@ Use **Tab** for details, **PgUp / PgDn** for pages and **Q** to exit. Add `--onc
 
 A dash indicates a missing measurement. The app does not change fan settings.
 
+The dashboard on a Windows PC:
+
+![The terminal dashboard with the load of the processor, two graphics cards and the memory, in Turkish](docs/images/dashboard.png)
+
 ## Windows
 
 Open **HazeSensors.exe** from [GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases). A separate .NET installation is not needed. Available readings depend on hardware, permissions and drivers. Some channels require [PawnIO](https://pawnio.eu/), which is not included. The file is not signed, so Windows may ask before it opens it the first time.
