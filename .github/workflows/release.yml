@@ -1,5 +1,5 @@
 # A push to main with a new VERSION becomes the tag v<version> and a GitHub release with its CHANGELOG notes and
-# the downloads for Windows and Mac.
+# the downloads for Windows and Mac, and the library's NuGet package.
 name: release
 on:
   push:

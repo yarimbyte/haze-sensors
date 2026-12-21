@@ -54,10 +54,15 @@ public sealed class WindowsSensors : ISensorSource
     public static Device ProjectDevice(IHardware hardware, bool failed)
     {
         var sensors = hardware.Sensors.Where(s => s is not null)
-            .Select(s => Project(hardware.HardwareType, s.Name, s.SensorType, failed ? null : s.Value))
+            .Select(s => ProjectReading(hardware, s, failed))
             .ToArray();
         return new Device(hardware.Name, hardware.HardwareType.ToString(), sensors, failed);
     }
+
+    // One sensor of an updated device, for an owner that reads single sensors under its own lock.
+    // A failed device keeps stale values, so its sensors read null without touching Value.
+    public static Reading ProjectReading(IHardware hardware, ISensor sensor, bool failed)
+        => Project(hardware.HardwareType, sensor.Name, sensor.SensorType, failed ? null : sensor.Value);
 
     internal static Reading Project(HardwareType hardware, string name, SensorType type, float? raw)
     {
