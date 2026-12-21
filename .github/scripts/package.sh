@@ -18,4 +18,6 @@ if [ "$system" = Mac ]; then
 else
     cp out/release/HazeSensors.exe out/assets/
     cp out/release/THIRD-PARTY-NOTICES.txt out/assets/THIRD-PARTY-NOTICES-Windows.txt
+    # The library package is built here, not on a developer's machine, so its hash in SHA256SUMS.txt names this commit.
+    dotnet pack src/Haze.Sensors/Haze.Sensors.csproj -c Release -p:ContinuousIntegrationBuild=true -o out/assets
 fi

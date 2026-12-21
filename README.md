@@ -51,4 +51,4 @@ It needs no administrator password. Tested on an M4 MacBook Pro; Intel Macs are 
 
 ## Library
 
-The reusable library is in [src/Haze.Sensors](src/Haze.Sensors): `WindowsSensors` and `MacSensors` give the same `Snapshot`. See [LICENSE](LICENSE) and the release notices for third-party licenses.
+The reusable library is in [src/Haze.Sensors](src/Haze.Sensors): `WindowsSensors` and `MacSensors` give the same `Snapshot`. Each release has its NuGet package, `Haze.Sensors.<version>.nupkg`, with its hash in `SHA256SUMS.txt`. See [LICENSE](LICENSE) and the release notices for third-party licenses.
