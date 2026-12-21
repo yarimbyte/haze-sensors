@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace Haze.Sensors;
 
+/// <summary>What the PC is made of, from WMI. Serial numbers are left out on purpose.</summary>
 public static class WindowsInventory
 {
     public static IReadOnlyList<Property> Read()
@@ -20,6 +21,7 @@ public static class WindowsInventory
         {
             try
             {
+                // A broken WMI repository can hang for minutes; one table must not hold up the others.
                 var timeout = TimeSpan.FromSeconds(4);
                 var scope = new ManagementScope(@"\\.\root\cimv2", new ConnectionOptions { Timeout = timeout });
                 using var search = new ManagementObjectSearcher(scope,
@@ -43,6 +45,7 @@ public static class WindowsInventory
             }
             catch (Exception ex) when (ex is ManagementException or COMException or UnauthorizedAccessException or System.Security.SecurityException or TimeoutException)
             {
+                // The type only: a WMI message can hold the computer or user name.
                 result.Add(new Property(group, "WMI", ex.GetType().Name));
             }
         }
@@ -51,6 +54,7 @@ public static class WindowsInventory
     private static string Format(string field, string value) => field switch
     {
         "Capacity" or "Size" when ulong.TryParse(value, out var bytes) => $"{bytes / 1073741824d:N2} GiB",
+        // WMI writes dates as yyyymmddHHMMSS.ffffff+zone.
         "ReleaseDate" when value.Length >= 8 => $"{value[..4]}-{value[4..6]}-{value[6..8]}",
         "MaxClockSpeed" => value + " MHz",
         _ => value
