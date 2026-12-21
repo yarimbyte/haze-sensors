@@ -2,8 +2,6 @@
 
 [🇹🇷 Türkçe](docs/README.tr.md)
 
-**Reads the temperature, load, memory and disk values of a Windows PC for your own app.**
-
 You want to show how hot your PC runs in your own app, but every sensor speaks a different language. This gives you the numbers in one clean form.
 
 > 🚧 **In progress: there is no code here yet.** A first version runs in my own home; I am turning it into something you

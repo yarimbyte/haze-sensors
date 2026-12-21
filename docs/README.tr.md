@@ -2,8 +2,6 @@
 
 [🇬🇧 English](../README.md)
 
-**Windows bilgisayarın sıcaklık, yük, bellek ve disk değerlerini kendi uygulamanız için okur.**
-
 Kendi uygulamanızda bilgisayarın ne kadar ısındığını göstermek istiyorsunuz ama her sensör ayrı dilden konuşuyor. Bu paket sayıları tek ve düzgün bir biçimde verir.
 
 > 🚧 **Yapım aşamasında: burada henüz kod yok.** İlk hâli kendi evimde çalışıyor, sizin de kurabileceğiniz bir şeye
