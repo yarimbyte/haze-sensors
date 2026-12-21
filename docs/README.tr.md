@@ -51,4 +51,4 @@ Yönetici şifresi istemez. M4 MacBook Pro'da denendi, Intel Mac'ler desteklenme
 
 ## Kütüphane
 
-Kütüphane [src/Haze.Sensors](../src/Haze.Sensors) klasöründedir: `WindowsSensors` ve `MacSensors` aynı `Snapshot` biçiminde veri verir. Lisans koşulları için [LICENSE](../LICENSE) dosyasına ve sürümdeki üçüncü taraf bildirimlerine bakın.
+Kütüphane [src/Haze.Sensors](../src/Haze.Sensors) klasöründedir: `WindowsSensors` ve `MacSensors` aynı `Snapshot` biçiminde veri verir. Her sürümde NuGet paketi `Haze.Sensors.<sürüm>.nupkg` adıyla bulunur, hash'i `SHA256SUMS.txt` dosyasındadır. Lisans koşulları için [LICENSE](../LICENSE) dosyasına ve sürümdeki üçüncü taraf bildirimlerine bakın.
