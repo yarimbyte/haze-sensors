@@ -8,9 +8,13 @@ Use **Tab** for details, **PgUp / PgDn** for pages and **Q** to exit. Add `--onc
 
 A dash indicates a missing measurement. The app does not change fan settings.
 
+The dashboard on a Windows PC:
+
+![The terminal dashboard with the load of the processor, two graphics cards and the memory, in Turkish](docs/images/dashboard.png)
+
 ## Windows
 
-Open **HazeSensors.exe** from [GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases). A separate .NET installation is not needed. Available readings depend on hardware, permissions and drivers. Some channels require [PawnIO](https://pawnio.eu/), which is not included.
+Open **HazeSensors.exe** from [GitHub Releases](https://github.com/yarimbyte/haze-sensors/releases). A separate .NET installation is not needed. Available readings depend on hardware, permissions and drivers. Some channels require [PawnIO](https://pawnio.eu/), which is not included. The file is not signed, so Windows may ask before it opens it the first time.
 
 To build it yourself with the .NET 9 SDK:
 
@@ -21,7 +25,17 @@ dotnet publish src/Terminal/Terminal.csproj -c Release -p:PublishProfile=Windows
 
 ## Mac
 
-For now you build it yourself. With the .NET 9 SDK, run in the terminal:
+Run in the terminal. It downloads the app into the folder `haze-sensors` and opens it:
+
+```sh
+curl -fL https://github.com/yarimbyte/haze-sensors/releases/latest/download/HazeSensors-mac.tar.gz | tar xz && ./haze-sensors/HazeSensors
+```
+
+After that, `./haze-sensors/HazeSensors` opens it again. A separate .NET installation is not needed.
+
+The app is not signed by Apple. If you download it with a browser instead, macOS blocks the first start: allow it once under System Settings, Privacy & Security, Open Anyway.
+
+To build it yourself with the .NET 9 SDK:
 
 ```sh
 git clone https://github.com/yarimbyte/haze-sensors.git
