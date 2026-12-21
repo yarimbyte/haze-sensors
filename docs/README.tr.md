@@ -2,17 +2,36 @@
 
 [🇬🇧 English](../README.md)
 
-Bilgisayarınızın sıcaklık, yük, bellek ve disk değerlerini okur.
+**Windows bilgisayarın sıcaklık, yük, bellek ve disk değerlerini kendi uygulamanız için okur.**
 
-🚧 **Yapım aşamasında: burada henüz kod yok.** Evdeki kişisel yapay zekâm Haze'in içinde zaten çalışıyor, tek başına da
-çalışsın diye ayrılıyor.
+Kendi uygulamanızda bilgisayarın ne kadar ısındığını göstermek istiyorsunuz ama her sensör ayrı dilden konuşuyor. Bu paket sayıları tek ve düzgün bir biçimde verir.
 
-## Ne yapacak
+> 🚧 **Yapım aşamasında: burada henüz kod yok.** İlk hâli kendi evimde çalışıyor, sizin de kurabileceğiniz bir şeye
+> dönüştürüyorum.
+
+## Kimin işine yarar?
+
+- Widget, gösterge paneli ya da yayın ekranı yazıyorsanız
+- Bilgisayar fazla ısınmadan uyarı almak istiyorsanız
+- Birkaç makineden ölçüm topluyorsanız
+
+## Nasıl görünecek
+
+```text
+CPU sıcaklığı   62 °C    10:41:07
+GPU yükü        % 38     10:41:07
+Pompa hızı      sensör yok
+```
+
+## Nasıl davranacak
 
 - Her değeri kaynağı, birimi ve zamanıyla verir.
-- Sensör yoksa uydurma bir sıfır döndürmez, olmadığını söyler.
-- Yalnızca okur: fanları yönetmez, ayar değiştirmez.
+- Sensör yoksa uydurma bir sıfır göstermez, olmadığını söyler.
+- Yalnızca okur: fanlara ve ayarlara dokunmaz.
 
 Kullanılan teknoloji: .NET
 
-Kod, lisansı ve kurulum rehberi birlikte gelecek. Diğer projeler [yarimbyte sayfasında](https://github.com/yarimbyte).
+Kod, lisansı ve kurulum rehberi birlikte gelecek. Şu durumu da kapsasın dediğiniz bir şey varsa issue açın, Türkçe
+olur.
+
+Diğer projeler ve videolar: [yarimbyte](https://github.com/yarimbyte) · [YouTube](https://www.youtube.com/@yarimbyte) · [Instagram](https://www.instagram.com/yarimbyte)
