@@ -6,19 +6,35 @@ using Haze.Sensors;
 Console.OutputEncoding = Encoding.UTF8;
 if (args is ["--help"])
 {
-    Console.WriteLine($"{Display.Title} | HazeSensors.exe [--once]   Tab   PgUp/PgDn   Q/Esc");
+    string file = OperatingSystem.IsWindows() ? "HazeSensors.exe" : "HazeSensors";
+    Console.WriteLine($"{Display.Title} | {file} [--once]   Tab   PgUp/PgDn   Q/Esc");
     return 0;
 }
+// --dashboard is what OpenWindow passes on, so the new window does not open another one.
 if (args.Length > 0 && args is not ["--once"] and not ["--dashboard"]) return 2;
 bool live = args is not ["--once"] && !Console.IsOutputRedirected && !Console.IsInputRedirected;
+#if WINDOWS
 if (live && args.Length == 0 && Startup.OpenWindow()) return 0;
+#else
+if (!OperatingSystem.IsMacOS())
+{
+    Console.Error.WriteLine($"{Display.Title} | Windows / macOS");
+    return 1;
+}
+#endif
 using var stop = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
 try
 {
-    if (live) Console.WriteLine($"{Display.Title} | Windows ...");
-    using var source = new WindowsSensors();
+    // Opening the sensors can take seconds; this line shows that the app is alive.
+    if (live) Console.WriteLine($"{Display.Title} | ...");
+#if WINDOWS
+    using ISensorSource source = new WindowsSensors();
     var inventory = Task.Run(WindowsInventory.Read);
+#else
+    using ISensorSource source = new MacSensors();
+    var inventory = Task.Run(MacInventory.Read);
+#endif
     int page = 0;
     bool details = false;
     if (live) { Console.Clear(); Console.CursorVisible = false; }
@@ -34,6 +50,7 @@ try
             break;
         }
         page = Display.Draw(snapshot, properties, details, page);
+        // Keys are answered at once with the last snapshot; the sensors are read once a second.
         do
         {
             if (Console.KeyAvailable)
@@ -63,6 +80,8 @@ finally
     if (live) { Console.ResetColor(); Console.CursorVisible = true; }
 }
 
+#if WINDOWS
+/// <summary>Opens the dashboard in a window that fits it when the app was started by a double click.</summary>
 public static class Startup
 {
     public const int Columns = 120;
@@ -107,3 +126,4 @@ public static class Startup
         return false;
     }
 }
+#endif

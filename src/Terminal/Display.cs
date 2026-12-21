@@ -1,8 +1,10 @@
 using Haze.Sensors;
 
+/// <summary>Turns a snapshot into text. Only <see cref="Draw"/> touches the console, so the rest can be tested.</summary>
 public static class Display
 {
     public const string Title = "YarımByte  /  Haze Sensors";
+    /// <summary>The value with its unit, or a dash when there is no measurement.</summary>
     public static string Format(Reading reading)
     {
         if (reading.Value is not double value) return "-";
@@ -19,9 +21,11 @@ public static class Display
         return $"{value:0.####} {unit}";
     }
 
+    // Device names come from firmware: a control character in one could move the cursor or change the terminal.
     private static string Clean(string text) =>
         new(text.Select(c => char.IsControl(c) ? ' ' : c).ToArray());
 
+    /// <summary>One line per reading, for <c>--once</c> and for other programs to read.</summary>
     public static List<string> Rows(Snapshot snapshot, IReadOnlyList<Property> inventory)
     {
         var rows = new List<string>();
@@ -43,6 +47,7 @@ public static class Display
         ? s.Unit == "B/s" ? Format(s) : $"{v:0.#} {s.Unit}"
         : "-";
 
+    /// <summary>A bar of ten blocks and the percentage.</summary>
     private static string Meter(Reading load)
     {
         if (load.Value is not double percent) return "          -";
@@ -50,9 +55,11 @@ public static class Display
         return new string('█', lit) + new string('░', 10 - lit) + $" {percent,3:0}%";
     }
 
+    // "CPU Core #3 Thread #2": the number becomes the cell, what follows it the group.
     private static readonly System.Text.RegularExpressions.Regex NumberedCore =
         new(@"^(?:CPU )?Core #(?<id>\d+)(?<suffix>.*)$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
+    /// <summary>Puts short texts side by side in columns of equal width.</summary>
     private static IEnumerable<string> Grid(IEnumerable<string> values, int width, int minimum)
     {
         var items = values.ToArray();
@@ -63,6 +70,7 @@ public static class Display
             yield return string.Concat(row.Select(x => x.PadRight(size))).TrimEnd();
     }
 
+    /// <summary>The summary of a device: usage, then the values people look for first, then cooling.</summary>
     private static IEnumerable<string> Overview(Device d, int width)
     {
         Reading? Find(string type, params string[] names) =>
@@ -119,6 +127,7 @@ public static class Display
                     Add(s.Name, s);
         }
         var cooling = d.Sensors.Where(s => s.Type is "Fan" or "Control" or "Flow").ToArray();
+        // A device this summary knows nothing about still shows its first readings.
         if (usage == null && stats.Count == 0 && cooling.Length == 0)
             foreach (var s in d.Sensors.Take(3)) Add(s.Name, s);
         if (usage != null)
@@ -145,6 +154,7 @@ public static class Display
         }
     }
 
+    /// <summary>Fills lines with stats: in columns on a wide screen, one after another on a narrow one.</summary>
     private static IEnumerable<string> Pack(IEnumerable<string> stats, int width)
     {
         if (width >= 48)
@@ -177,9 +187,11 @@ public static class Display
         if (line.Length > 0) yield return line;
     }
 
+    /// <summary>The dashboard as lines no wider than <paramref name="width"/>.</summary>
     public static List<string> Screen(Snapshot snapshot, IReadOnlyList<Property> inventory, int width, bool details)
         => Build(snapshot, inventory, width, details, null);
 
+    // With panels, every device gets its own list of lines, so Layout can place them in two columns.
     private static List<string> Build(Snapshot snapshot, IReadOnlyList<Property> inventory, int width, bool details,
         List<(Device Device, List<string> Lines)>? panels)
     {
@@ -267,6 +279,7 @@ public static class Display
 
     public sealed record Frame(string[] Header, List<(string Left, string Right)> Rows, int ColumnWidth, int Page, int Pages, string Footer);
 
+    /// <summary>Places the lines on one page: two columns when the window is wide enough and there is a graphics card.</summary>
     public static Frame Layout(Snapshot snapshot, IReadOnlyList<Property> inventory, bool details, int width, int height, int page)
     {
         width = Math.Max(width, 1);
@@ -323,6 +336,7 @@ public static class Display
         return new Frame(header, body, column, page, pages, footer);
     }
 
+    // Repeats a device's heading when its lines continue on the next page, and never leaves a heading alone at the end.
     private static void Paginate(List<string> lines, int capacity)
     {
         string? heading = null;
@@ -339,8 +353,10 @@ public static class Display
         }
     }
 
+    /// <summary>Writes the page over the previous one and returns the page that was shown.</summary>
     public static int Draw(Snapshot snapshot, IReadOnlyList<Property> inventory, bool details, int page)
     {
+        // The last column stays free: writing into it makes some terminals wrap the line.
         int width = Math.Max(1, Console.WindowWidth - 1);
         var frame = Layout(snapshot, inventory, details, width, Console.WindowHeight - 1, page);
         void Write(string line, int size, ConsoleColor color)
@@ -366,6 +382,7 @@ public static class Display
             Write(line, size, line.StartsWith('›') ? ConsoleColor.Green :
                 line.StartsWith('·') ? ConsoleColor.Cyan : ConsoleColor.Gray);
         }
+        // Overwriting in place avoids the flicker of clearing the screen every second.
         Console.SetCursorPosition(0, 0);
         foreach (var line in frame.Header)
         {

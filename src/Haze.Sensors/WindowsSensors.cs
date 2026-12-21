@@ -3,8 +3,10 @@ using LibreHardwareMonitor.Hardware;
 
 namespace Haze.Sensors;
 
+/// <summary>Reads a Windows PC through LibreHardwareMonitor. Some channels need administrator rights or PawnIO.</summary>
 public sealed class WindowsSensors : ISensorSource
 {
+    // LibreHardwareMonitor is not safe to update from two threads.
     private readonly object gate = new();
     private readonly Computer computer = new()
     {
@@ -59,6 +61,7 @@ public sealed class WindowsSensors : ISensorSource
 
     internal static Reading Project(HardwareType hardware, string name, SensorType type, float? raw)
     {
+        // Without its driver the library reports zero for these CPU channels, which would read as a real value.
         double? value = raw is float v && float.IsFinite(v) ? v : null;
         if (hardware == HardwareType.Cpu && type is SensorType.Temperature or SensorType.Power or SensorType.Clock && value <= 0)
             value = null;
