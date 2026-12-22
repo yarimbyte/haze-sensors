@@ -10,6 +10,8 @@
     <OutputType>Exe</OutputType>
     <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('Windows'))">win-x64</RuntimeIdentifier>
     <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('OSX'))">osx-arm64</RuntimeIdentifier>
+    <!-- The code itself is for any chip; only the program file around it is not. So an Intel Mac can run the tests. -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Haze.Sensors/Haze.Sensors.csproj" />
