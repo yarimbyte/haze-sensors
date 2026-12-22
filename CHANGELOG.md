@@ -4,6 +4,13 @@ Versions follow semantic versioning. The version is in `VERSION` and in the git 
 
 ## Unreleased
 
+## 0.3.0
+
+- Runs on .NET 10, which gets security fixes until November 2028. Support for .NET 9, which is inside the earlier
+  downloads, ended in November 2026.
+- The library needs .NET 10. The readings are unchanged.
+- The README explains how to use the library in your own program.
+
 ## 0.2.0
 
 - `WindowsSensors.ProjectReading` reads one sensor of an updated device with the same rules as `ProjectDevice`.
