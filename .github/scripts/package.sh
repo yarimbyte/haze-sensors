@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds the download for the system it runs on into out/assets, and takes one measurement with it.
+# Builds the download for the system it runs on into out/assets, and takes one measurement with it. The Mac download is
+# for Apple chips: an Intel Mac builds it but cannot run it, so there only its chip and its signature are checked.
 set -eu
 rm -rf out/release out/assets
 mkdir -p out/assets
@@ -9,7 +10,13 @@ case "$(uname -s)" in
 esac
 dotnet publish src/Terminal/Terminal.csproj -c Release "-p:PublishProfile=$system" -o out/release
 "$python" .github/scripts/notices.py > out/release/THIRD-PARTY-NOTICES.txt
-./out/release/HazeSensors --once
+if [ "$system" = Mac ] && [ "$(uname -m)" != arm64 ]; then
+    test "$(lipo -archs out/release/HazeSensors)" = arm64
+    codesign --verify --strict out/release/HazeSensors
+    echo "Built for Apple chips. No measurement: this Mac has an Intel chip."
+else
+    ./out/release/HazeSensors --once
+fi
 if [ "$system" = Mac ]; then
     # An archive keeps the file executable. The folder keeps the license files out of the user's own folder.
     mkdir -p out/haze-sensors

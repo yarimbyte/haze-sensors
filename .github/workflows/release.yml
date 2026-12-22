@@ -31,7 +31,8 @@ jobs:
     if: needs.version.outputs.new != ''
     strategy:
       matrix:
-        os: [windows-latest, macos-latest]
+        # GitHub's Apple chip machines are often all taken, and a job waits until it is cancelled. The Intel ones start at once.
+        os: [windows-latest, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
