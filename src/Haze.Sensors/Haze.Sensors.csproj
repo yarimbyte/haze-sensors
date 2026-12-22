@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net9.0-windows</TargetFrameworks>
+    <TargetFrameworks>net10.0;net10.0-windows</TargetFrameworks>
     <IsPackable>true</IsPackable>
     <Authors>yarimbyte</Authors>
     <Description>Read-only hardware measurements for Windows and Apple silicon Macs.</Description>
   </PropertyGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0-windows'">
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
     <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
-    <PackageReference Include="System.Management" Version="10.0.2" />
+    <PackageReference Include="System.Management" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Haze.Sensors.Tests" />
